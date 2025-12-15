@@ -66,7 +66,11 @@ fi
 
 cd vllm
 echo "[INFO] Installing vLLM (editable mode)..."
-pip install --upgrade pip
+# When running as root, suppress pip's warning (configurable).
+# Valid values: warn | ignore
+export PIP_ROOT_USER_ACTION="${PIP_ROOT_USER_ACTION:-ignore}"
+
+pip install --root-user-action="$PIP_ROOT_USER_ACTION" --upgrade pip
 
 # Editable install via pyproject may require build-time tools in the current env
 # when using --no-build-isolation.
@@ -79,7 +83,7 @@ except Exception:
 EOF
 if [ $? -ne 0 ]; then
   echo "[INFO] Installing missing build dependency: setuptools_scm"
-  pip install -U setuptools_scm
+  pip install --root-user-action="$PIP_ROOT_USER_ACTION" -U setuptools_scm
 fi
 
 # Build speed knobs (safe defaults; can be overridden by env vars)
@@ -116,7 +120,7 @@ if [[ "$MODE" == "python-only" ]]; then
 fi
 
 # Use existing torch in the current environment; avoid fetching build deps.
-pip install --no-build-isolation -e .
+pip install --root-user-action="$PIP_ROOT_USER_ACTION" --no-build-isolation -e .
 
 echo "[INFO] vLLM source installation complete."
 echo "[INFO] Modify Python source and restart server to take effect."
