@@ -1,0 +1,667 @@
+/workspace/miniconda3/envs/vllm/lib/python3.10/site-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+INFO 12-15 06:09:51 [api_server.py:128] vLLM API server version 0.13.0rc2.dev148+g3778673ea
+INFO 12-15 06:09:51 [api_server.py:129] args: Namespace(host='0.0.0.0', port=8000, ssl_keyfile=None, ssl_certfile=None, ssl_ca_certs=None, enable_ssl_refresh=False, ssl_cert_reqs=0, root_path=None, log_level='debug', model='meta-llama/Llama-3.2-3B-Instruct', runner='auto', convert='auto', tokenizer=None, tokenizer_mode='auto', trust_remote_code=False, dtype='auto', seed=0, hf_config_path=None, allowed_local_media_path='', allowed_media_domains=None, revision=None, code_revision=None, tokenizer_revision=None, max_model_len=None, quantization=None, enforce_eager=False, max_logprobs=20, logprobs_mode='raw_logprobs', disable_sliding_window=False, disable_cascade_attn=False, skip_tokenizer_init=False, enable_prompt_embeds=False, served_model_name=None, config_format='auto', hf_token=None, hf_overrides={}, pooler_config=None, logits_processor_pattern=None, generation_config='auto', override_generation_config={}, enable_sleep_mode=False, model_impl='auto', override_attention_dtype=None, logits_processors=None, io_processor_plugin=None, load_format='auto', download_dir=None, safetensors_load_strategy='lazy', model_loader_extra_config={}, ignore_patterns=['original/**/*'], use_tqdm_on_load=True, pt_load_map_location='cpu', attention_backend=None, reasoning_parser='', reasoning_parser_plugin='', distributed_executor_backend=None, pipeline_parallel_size=1, master_addr='127.0.0.1', master_port=29501, nnodes=1, node_rank=0, tensor_parallel_size=1, decode_context_parallel_size=1, dcp_kv_cache_interleave_size=1, cp_kv_cache_interleave_size=1, prefill_context_parallel_size=1, data_parallel_size=1, data_parallel_rank=None, data_parallel_start_rank=None, data_parallel_size_local=None, data_parallel_address=None, data_parallel_rpc_port=None, data_parallel_backend='mp', data_parallel_hybrid_lb=False, data_parallel_external_lb=False, enable_expert_parallel=False, all2all_backend=None, enable_dbo=False, dbo_decode_token_threshold=32, dbo_prefill_token_threshold=512, disable_nccl_for_dp_synchronization=False, enable_eplb=False, eplb_config=EPLBConfig(window_size=1000, step_interval=3000, num_redundant_experts=0, log_balancedness=False, use_async=False, policy='default'), expert_placement_strategy='linear', max_parallel_loading_workers=None, ray_workers_use_nsight=False, disable_custom_all_reduce=False, worker_cls='auto', worker_extension_cls='', block_size=None, gpu_memory_utilization=0.9, kv_cache_memory_bytes=None, swap_space=4, kv_cache_dtype='auto', num_gpu_blocks_override=None, enable_prefix_caching=None, prefix_caching_hash_algo='sha256', cpu_offload_gb=0, calculate_kv_scales=False, kv_sharing_fast_prefill=False, mamba_cache_dtype='auto', mamba_ssm_cache_dtype='auto', mamba_block_size=None, kv_offloading_size=None, kv_offloading_backend=None, limit_mm_per_prompt={}, enable_mm_embeds=False, media_io_kwargs={}, mm_processor_kwargs=None, mm_processor_cache_gb=4, mm_processor_cache_type='lru', mm_shm_cache_max_object_size_mb=128, mm_encoder_tp_mode='weights', mm_encoder_attn_backend=None, interleave_mm_strings=False, skip_mm_profiling=False, video_pruning_rate=None, enable_lora=None, max_loras=1, max_lora_rank=16, lora_dtype='auto', max_cpu_loras=None, fully_sharded_loras=False, default_mm_loras=None, show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, max_num_batched_tokens=2048, max_num_seqs=None, max_num_partial_prefills=1, max_long_partial_prefills=1, long_prefill_token_threshold=0, scheduling_policy='fcfs', enable_chunked_prefill=None, disable_chunked_mm_input=False, scheduler_cls=None, disable_hybrid_kv_cache_manager=False, async_scheduling=False, stream_interval=1, cudagraph_capture_sizes=None, max_cudagraph_capture_size=None, speculative_config=None, kv_transfer_config=None, kv_events_config=None, ec_transfer_config=None, compilation_config={'level': None, 'mode': None, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': [], 'splitting_ops': None, 'compile_mm_encoder': False, 'compile_sizes': None, 'compile_ranges_split_points': None, 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': None, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': None, 'pass_config': {}, 'max_cudagraph_capture_size': None, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False}, 'local_cache_dir': None}, attention_config=AttentionConfig(backend=None, flash_attn_version=None, use_prefill_decode_attention=False, flash_attn_max_num_splits_for_cuda_graph=32, use_cudnn_prefill=False, use_trtllm_ragged_deepseek_prefill=False, use_trtllm_attention=None, disable_flashinfer_prefill=False, disable_flashinfer_q_quantization=False), additional_config={}, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), profiler_config=ProfilerConfig(profiler=None, torch_profiler_dir='', torch_profiler_with_stack=True, torch_profiler_with_flops=False, torch_profiler_use_gzip=True, torch_profiler_dump_cuda_time_total=True, torch_profiler_record_shapes=False, torch_profiler_with_memory=False, ignore_frontend=False, delay_iterations=0, max_iterations=0), optimization_level=<OptimizationLevel.O2: 2>, disable_log_stats=False, aggregate_engine_logging=False, enable_log_requests=False, disable_log_requests=True)
+INFO 12-15 06:09:51 [model.py:514] Resolved architecture: LlamaForCausalLM
+INFO 12-15 06:09:51 [model.py:1652] Using max model len 131072
+INFO 12-15 06:09:53 [scheduler.py:228] Chunked prefill is enabled with max_num_batched_tokens=2048.
+[0;36m(EngineCore_DP0 pid=39361)[0;0m INFO 12-15 06:09:54 [core.py:93] Initializing a V1 LLM engine (v0.13.0rc2.dev148+g3778673ea) with config: model='meta-llama/Llama-3.2-3B-Instruct', speculative_config=None, tokenizer='meta-llama/Llama-3.2-3B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False), seed=0, served_model_name=meta-llama/Llama-3.2-3B-Instruct, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'level': None, 'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'splitting_ops': ['vllm::unified_attention', 'vllm::unified_attention_with_output', 'vllm::unified_mla_attention', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::gdn_attention_core', 'vllm::kda_attention', 'vllm::sparse_attn_indexer'], 'compile_mm_encoder': False, 'compile_sizes': [], 'compile_ranges_split_points': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'eliminate_noops': True, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False}, 'max_cudagraph_capture_size': 256, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False}, 'local_cache_dir': None}
+[0;36m(EngineCore_DP0 pid=39361)[0;0m INFO 12-15 06:10:00 [parallel_state.py:1203] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://172.18.0.2:39143 backend=nccl
+[0;36m(EngineCore_DP0 pid=39361)[0;0m INFO 12-15 06:10:00 [parallel_state.py:1411] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank 0
+[0;36m(EngineCore_DP0 pid=39361)[0;0m INFO 12-15 06:10:03 [gpu_model_runner.py:3562] Starting to load model meta-llama/Llama-3.2-3B-Instruct...
+[0;36m(EngineCore_DP0 pid=39361)[0;0m INFO 12-15 06:10:06 [cuda.py:395] Using FLASH_ATTN attention backend out of potential backends: ('FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION')
+[0;36m(EngineCore_DP0 pid=39361)[0;0m Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+[0;36m(EngineCore_DP0 pid=39361)[0;0m Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:00<00:00,  1.55it/s]
+[0;36m(EngineCore_DP0 pid=39361)[0;0m Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:00<00:00,  2.14it/s]
+[0;36m(EngineCore_DP0 pid=39361)[0;0m Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:00<00:00,  2.02it/s]
+[0;36m(EngineCore_DP0 pid=39361)[0;0m 
+[0;36m(EngineCore_DP0 pid=39361)[0;0m INFO 12-15 06:10:08 [default_loader.py:308] Loading weights took 1.02 seconds
+[0;36m(EngineCore_DP0 pid=39361)[0;0m INFO 12-15 06:10:08 [gpu_model_runner.py:3659] Model loading took 6.0160 GiB memory and 3.783969 seconds
+[0;36m(EngineCore_DP0 pid=39361)[0;0m INFO 12-15 06:10:22 [backends.py:643] Using cache directory: /root/.cache/vllm/torch_compile_cache/2adbe200cf/rank_0_0/backbone for vLLM's torch.compile
+[0;36m(EngineCore_DP0 pid=39361)[0;0m INFO 12-15 06:10:22 [backends.py:703] Dynamo bytecode transform time: 13.21 s
+[0;36m(EngineCore_DP0 pid=39361)[0;0m INFO 12-15 06:10:27 [backends.py:226] Directly load the compiled graph(s) for compile range (1, 2048) from the cache, took 2.436 s
+[0;36m(EngineCore_DP0 pid=39361)[0;0m INFO 12-15 06:10:27 [monitor.py:34] torch.compile takes 15.65 s in total
+[0;36m(EngineCore_DP0 pid=39361)[0;0m INFO 12-15 06:10:28 [gpu_worker.py:375] Available KV cache memory: 64.67 GiB
+[0;36m(EngineCore_DP0 pid=39361)[0;0m INFO 12-15 06:10:29 [kv_cache_utils.py:1291] GPU KV cache size: 605,456 tokens
+[0;36m(EngineCore_DP0 pid=39361)[0;0m INFO 12-15 06:10:29 [kv_cache_utils.py:1296] Maximum concurrency for 131,072 tokens per request: 4.62x
+[0;36m(EngineCore_DP0 pid=39361)[0;0m Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/35 [00:00<?, ?it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   9%|▊         | 3/35 [00:00<00:01, 25.81it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  17%|█▋        | 6/35 [00:00<00:01, 26.09it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  26%|██▌       | 9/35 [00:00<00:00, 27.61it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  34%|███▍      | 12/35 [00:00<00:00, 28.41it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  43%|████▎     | 15/35 [00:00<00:00, 28.74it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  51%|█████▏    | 18/35 [00:00<00:00, 27.93it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  60%|██████    | 21/35 [00:00<00:00, 27.37it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  69%|██████▊   | 24/35 [00:00<00:00, 27.64it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  77%|███████▋  | 27/35 [00:00<00:00, 28.27it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  86%|████████▌ | 30/35 [00:01<00:00, 28.38it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  97%|█████████▋| 34/35 [00:01<00:00, 27.84it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 35/35 [00:01<00:00, 27.61it/s]
+[0;36m(EngineCore_DP0 pid=39361)[0;0m Capturing CUDA graphs (decode, FULL):   0%|          | 0/19 [00:00<?, ?it/s]Capturing CUDA graphs (decode, FULL):  11%|█         | 2/19 [00:00<00:00, 19.83it/s]Capturing CUDA graphs (decode, FULL):  26%|██▋       | 5/19 [00:00<00:00, 24.48it/s]Capturing CUDA graphs (decode, FULL):  42%|████▏     | 8/19 [00:00<00:00, 26.21it/s]Capturing CUDA graphs (decode, FULL):  58%|█████▊    | 11/19 [00:00<00:00, 27.14it/s]Capturing CUDA graphs (decode, FULL):  74%|███████▎  | 14/19 [00:00<00:00, 27.54it/s]Capturing CUDA graphs (decode, FULL):  89%|████████▉ | 17/19 [00:00<00:00, 27.94it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 19/19 [00:00<00:00, 27.08it/s]
+[0;36m(EngineCore_DP0 pid=39361)[0;0m INFO 12-15 06:10:32 [gpu_model_runner.py:4610] Graph capturing finished in 3 secs, took 0.34 GiB
+[0;36m(EngineCore_DP0 pid=39361)[0;0m INFO 12-15 06:10:32 [core.py:259] init engine (profile, create kv cache, warmup model) took 23.80 seconds
+INFO 12-15 06:10:33 [launcher.py:38] Available routes are:
+INFO 12-15 06:10:33 [launcher.py:46] Route: /openapi.json, Methods: HEAD, GET
+INFO 12-15 06:10:33 [launcher.py:46] Route: /docs, Methods: HEAD, GET
+INFO 12-15 06:10:33 [launcher.py:46] Route: /docs/oauth2-redirect, Methods: HEAD, GET
+INFO 12-15 06:10:33 [launcher.py:46] Route: /redoc, Methods: HEAD, GET
+INFO 12-15 06:10:33 [launcher.py:46] Route: /health, Methods: GET
+INFO 12-15 06:10:33 [launcher.py:46] Route: /generate, Methods: POST
+INFO:     Started server process [38907]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50856 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50864 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50870 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50874 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50876 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50886 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50902 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50916 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35242 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35248 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35264 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35276 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35288 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35292 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35296 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35312 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35326 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35328 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53582 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53598 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53610 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53624 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53638 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53644 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53652 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53668 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53678 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53710 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53672 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53704 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53688 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53712 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53716 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53732 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53734 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53736 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53752 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53748 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53778 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53764 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53784 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53786 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53792 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53798 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53804 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53814 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53822 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53824 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53840 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53852 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53862 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53874 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53890 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53906 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53916 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53900 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53932 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53934 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53894 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53938 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53940 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53942 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53950 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53956 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53958 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53972 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54004 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53988 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53984 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54020 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54002 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54032 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54038 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54052 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54064 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54078 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54116 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54084 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54110 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54094 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54122 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51830 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51846 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51860 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51874 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51888 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51894 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51900 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51898 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51906 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51914 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51926 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51934 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51944 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51954 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51964 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51978 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51994 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52002 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52014 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52020 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52026 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52040 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52050 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52058 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52074 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52086 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52094 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52108 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52120 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52124 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52182 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52126 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52132 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52134 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52148 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52152 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52158 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52164 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52166 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52194 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52202 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52216 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52226 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52242 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52258 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52262 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52266 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52282 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52294 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52310 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52312 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52322 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52330 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52348 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52336 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52352 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52364 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52368 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52380 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52390 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52394 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52406 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52412 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52424 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52434 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52436 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52444 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52458 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52470 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52476 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52484 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52498 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52514 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52520 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52532 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52538 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52552 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52556 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52558 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52574 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52626 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52576 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52592 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52594 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52600 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52614 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52618 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52632 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52634 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52642 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52658 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52670 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52700 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52698 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52678 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52692 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52702 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52712 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52722 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52728 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42978 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42982 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43010 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42994 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42988 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43032 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43038 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43022 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43034 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43042 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43044 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43052 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43058 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43072 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43092 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43088 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43094 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43110 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43116 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43120 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43136 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43144 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43152 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43164 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43178 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43182 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43192 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43208 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43212 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43226 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43252 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43238 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43264 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43286 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43270 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43288 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43294 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43304 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43318 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43324 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43332 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43340 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43350 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43360 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43366 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43378 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43384 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43400 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43402 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43418 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43430 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43436 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43452 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43468 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43484 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43490 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43492 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43508 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43520 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43526 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43540 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43546 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43556 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43566 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43578 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43580 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43604 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43610 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43594 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43622 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43634 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43650 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43664 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43678 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43690 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43704 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43720 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43728 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43748 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43736 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43756 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43762 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43776 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43790 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43806 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43820 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43836 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43846 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43860 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43876 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43890 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43898 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43914 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43924 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43928 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43930 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43936 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43952 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43966 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43980 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37942 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37944 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37952 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37964 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37976 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37978 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37980 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37994 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38010 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38022 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38074 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38032 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38038 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38042 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38064 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38048 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38078 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38092 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38096 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38102 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38108 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38112 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38120 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38130 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38136 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38144 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38152 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38166 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38178 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38194 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38202 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38214 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38224 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38234 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38240 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38246 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38256 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38266 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38282 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38286 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38300 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38306 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38308 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38310 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38320 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38330 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38332 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38340 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38352 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38354 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38364 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38370 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38384 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38392 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38412 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38398 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38418 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38414 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38428 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38436 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38444 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38454 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38464 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38472 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38502 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38474 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38488 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38510 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38512 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38522 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38532 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38540 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38554 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38562 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38570 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38582 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38590 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38604 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38614 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38616 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38626 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38636 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38652 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38668 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38674 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38680 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38694 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38696 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38700 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38704 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38720 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38726 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38732 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38734 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38746 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38758 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38760 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38772 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38782 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38786 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41308 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41258 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41264 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41278 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41282 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41294 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41310 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41322 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41326 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41342 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41354 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41368 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41370 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41374 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41386 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41394 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41390 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41396 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41410 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41422 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41436 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41442 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41444 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41450 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41464 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41480 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41488 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41506 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41500 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41514 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41574 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41530 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41544 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41556 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41572 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41582 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41598 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41600 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41606 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41604 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41686 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41614 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41624 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41640 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41652 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41664 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41680 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41696 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41702 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41716 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41726 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41740 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41746 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41762 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41776 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41780 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41792 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41786 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41784 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41806 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41814 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41822 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41824 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41832 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41840 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41854 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41870 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41874 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41886 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41894 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41938 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41902 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41914 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41930 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41942 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41956 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41972 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41978 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41990 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42006 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42020 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42026 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42032 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42046 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42052 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42062 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42076 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42078 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42084 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42094 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42104 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42110 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42116 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42128 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42134 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42140 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42144 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42160 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42168 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42180 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53436 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53446 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53450 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53454 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53460 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53470 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53484 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53500 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53504 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53520 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53522 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53526 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53538 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53552 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53562 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53568 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53578 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53586 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53588 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53604 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53608 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53614 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53630 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53644 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53650 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53668 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53670 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53682 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53690 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53750 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53698 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53710 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53712 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53724 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53736 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53748 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53766 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53772 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53778 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53788 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53794 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53796 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53802 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53814 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53828 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53840 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53856 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53870 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53874 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53876 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53884 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53886 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53896 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53902 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53918 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53924 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53932 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53946 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53960 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53968 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53978 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53988 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53994 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54002 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54016 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54024 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54030 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54046 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54050 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54060 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54068 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54072 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54074 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54088 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54092 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54108 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54122 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54128 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54132 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54160 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54140 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54206 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54138 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54146 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54154 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54164 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54176 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54192 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54222 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54226 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54230 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54240 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54252 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54262 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54268 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54274 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54276 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54292 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54308 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48840 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48852 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48854 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48856 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48864 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48866 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48882 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48886 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48898 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48906 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48914 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48926 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48940 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48944 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48958 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48962 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48974 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48986 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48996 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49004 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49104 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49076 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49012 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49026 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49040 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49052 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49054 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49062 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49084 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49096 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49120 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49136 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49144 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49160 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49172 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49178 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49180 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49192 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49204 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49218 - "POST /generate HTTP/1.1" 200 OK
+INFO 12-15 06:11:55 [launcher.py:110] Shutting down FastAPI HTTP server.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+ERROR 12-15 06:11:56 [core_client.py:606] Engine core proc EngineCore_DP0 died unexpectedly, shutting down client.

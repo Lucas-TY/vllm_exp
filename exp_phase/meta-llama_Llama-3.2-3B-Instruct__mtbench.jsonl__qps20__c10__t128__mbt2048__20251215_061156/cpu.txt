@@ -1,0 +1,164 @@
+1765779222
+  40714  0.0  0.0  3152   4788       01:26 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779223
+  40714  0.0  0.0  3152   4788       01:27 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779224
+  40714  0.0  0.0  3152   4788       01:28 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779225
+  40714  0.0  0.0  3152   4788       01:29 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779226
+  40714  0.0  0.0  3152   4788       01:30 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779227
+  40714  0.0  0.0  3152   4788       01:31 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779228
+  40714  0.0  0.0  3152   4788       01:32 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779229
+  40714  0.0  0.0  3152   4788       01:33 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779230
+  40714  0.0  0.0  3152   4788       01:34 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779231
+  40714  0.0  0.0  3152   4788       01:35 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779232
+  40714  0.0  0.0  3152   4788       01:36 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779233
+  40714  0.0  0.0  3152   4788       01:37 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779234
+  40714  0.0  0.0  3152   4788       01:38 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779235
+  40714  0.0  0.0  3152   4788       01:39 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779236
+  40714  0.0  0.0  3152   4788       01:40 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779237
+  40714  0.0  0.0  3152   4788       01:41 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779238
+  40714  0.0  0.0  3152   4788       01:42 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779239
+  40714  0.0  0.0  3152   4788       01:43 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779240
+  40714  0.0  0.0  3152   4788       01:44 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779241
+  40714  0.0  0.0  3152   4788       01:45 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779242
+  40714  0.0  0.0  3152   4788       01:46 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779243
+  40714  0.0  0.0  3152   4788       01:47 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779244
+  40714  0.0  0.0  3152   4788       01:48 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779245
+  40714  0.0  0.0  3152   4788       01:49 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779246
+  40714  0.0  0.0  3152   4788       01:50 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779247
+  40714  0.0  0.0  3152   4788       01:51 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779248
+  40714  0.0  0.0  3152   4788       01:52 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779249
+  40714  0.0  0.0  3152   4788       01:54 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779250
+  40714  0.0  0.0  3152   4788       01:55 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779251
+  40714  0.0  0.0  3152   4788       01:56 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779252
+  40714  0.0  0.0  3152   4788       01:57 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779253
+  40714  0.0  0.0  3152   4788       01:58 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779254
+  40714  0.0  0.0  3152   4788       01:59 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779255
+  40714  0.0  0.0  3152   4788       02:00 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779256
+  40714  0.0  0.0  3152   4788       02:01 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779257
+  40714  0.0  0.0  3152   4788       02:02 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779258
+  40714  0.0  0.0  3152   4788       02:03 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779259
+  40714  0.0  0.0  3152   4788       02:04 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779260
+  40714  0.0  0.0  3152   4788       02:05 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779261
+  40714  0.0  0.0  3152   4788       02:06 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779262
+  40714  0.0  0.0  3152   4788       02:07 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779263
+  40714  0.0  0.0  3152   4788       02:08 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779265
+  40714  0.0  0.0  3152   4788       02:09 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779266
+  40714  0.0  0.0  3152   4788       02:10 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779267
+  40714  0.0  0.0  3152   4788       02:11 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779268
+  40714  0.0  0.0  3152   4788       02:12 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779269
+  40714  0.0  0.0  3152   4788       02:13 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779270
+  40714  0.0  0.0  3152   4788       02:14 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779271
+  40714  0.0  0.0  3152   4788       02:15 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779272
+  40714  0.0  0.0  3152   4788       02:16 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779273
+  40714  0.0  0.0  3152   4788       02:17 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779274
+  40714  0.0  0.0  3152   4788       02:18 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779275
+  40714  0.0  0.0  3152   4788       02:19 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779276
+  40714  0.0  0.0  3152   4788       02:20 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779277
+  40714  0.0  0.0  3152   4788       02:21 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779278
+  40714  0.0  0.0  3152   4788       02:22 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779279
+  40714  0.0  0.0  3152   4788       02:23 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779280
+  40714  0.0  0.0  3152   4788       02:24 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779281
+  40714  0.0  0.0  3152   4788       02:25 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779282
+  40714  0.0  0.0  3152   4788       02:26 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779283
+  40714  0.0  0.0  3152   4788       02:27 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779284
+  40714  0.0  0.0  3152   4788       02:28 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779285
+  40714  0.0  0.0  3152   4788       02:29 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779286
+  40714  0.0  0.0  3152   4788       02:30 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779287
+  40714  0.0  0.0  3152   4788       02:31 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779288
+  40714  0.0  0.0  3152   4788       02:32 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779289
+  40714  0.0  0.0  3152   4788       02:33 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779290
+  40714  0.0  0.0  3152   4788       02:34 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779291
+  40714  0.0  0.0  3152   4788       02:35 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779292
+  40714  0.0  0.0  3152   4788       02:36 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779293
+  40714  0.0  0.0  3152   4788       02:37 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779294
+  40714  0.0  0.0  3152   4788       02:38 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779295
+  40714  0.0  0.0  3152   4788       02:39 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779296
+  40714  0.0  0.0  3152   4788       02:40 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779297
+  40714  0.0  0.0  3152   4788       02:41 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779298
+  40714  0.0  0.0  3152   4788       02:42 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779299
+  40714  0.0  0.0  3152   4788       02:43 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779300
+  40714  0.0  0.0  3152   4788       02:44 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779301
+  40714  0.0  0.0  3152   4788       02:45 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779302
+  40714  0.0  0.0  3152   4788       02:46 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779303
+  40714  0.0  0.0  3152   4788       02:47 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000
+1765779304
+  40714  0.0  0.0  3152   4788       02:48 bash start_vllm_server.sh meta-llama/Llama-3.2-3B-Instruct 8000

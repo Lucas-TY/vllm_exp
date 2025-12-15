@@ -5,10 +5,10 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd -- "${SCRIPT_DIR}/.." && pwd)"
 cd "${PROJECT_DIR}"
 
-# 生成 MT-Bench short/long JSONL（用于 vllm_project/benchmark_client.py）
+# Generate MT-Bench + GSM8K JSONL prompts (used by `vllm_project/benchmark_client.py`).
 #
-# 依赖：
-# - 需要能访问 Hugging Face datasets（网络/权限）
+# Requirements:
+# - access to Hugging Face datasets (network/permissions)
 # - python package: datasets
 
 if ! python -c "import datasets" >/dev/null 2>&1; then

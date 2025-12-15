@@ -52,6 +52,7 @@ class RunSummary:
     concurrency: int
     duration_s: int
     max_tokens: int
+    run_tag: str
 
     ok_requests: int
     total_requests: int
@@ -154,6 +155,7 @@ def summarize_run(paths: RunPaths) -> RunSummary | None:
     concurrency = cfg.get("concurrency")
     duration_s = cfg.get("duration_s")
     max_tokens = cfg.get("max_tokens")
+    run_tag = str(cfg.get("run_tag") or "")
 
     # Best-effort fallback for older runs without config.json.
     if not model and paths.nohup_out.exists():
@@ -182,6 +184,7 @@ def summarize_run(paths: RunPaths) -> RunSummary | None:
         concurrency=concurrency,
         duration_s=duration_s,
         max_tokens=max_tokens,
+        run_tag=run_tag,
         ok_requests=ok,
         total_requests=total,
         achieved_rps=achieved_rps,
@@ -209,6 +212,7 @@ def write_summary_csv(summaries: list[RunSummary], out_path: Path) -> None:
                 "concurrency",
                 "duration_s",
                 "max_tokens",
+                "run_tag",
                 "ok_requests",
                 "total_requests",
                 "achieved_rps",
@@ -272,13 +276,13 @@ def plot_all(summaries: list[RunSummary], out_root: Path) -> list[Path]:
     task4_dir = out_root / "task4_bottleneck_share"
     task4_dir.mkdir(parents=True, exist_ok=True)
 
-    by_key: dict[tuple[str, str], list[RunSummary]] = {}
+    by_key: dict[tuple[str, str, str], list[RunSummary]] = {}
     for s in summaries:
         if not s.dataset or not s.model or math.isnan(s.qps_target):
             continue
-        by_key.setdefault((s.dataset, s.model), []).append(s)
+        by_key.setdefault((s.dataset, s.model, s.run_tag), []).append(s)
     for key, items in by_key.items():
-        dataset, model = key
+        dataset, model, run_tag = key
         items = sorted(items, key=lambda x: x.qps_target)
         qps = [x.qps_target for x in items]
         p95 = [x.p95_latency_s for x in items]
@@ -301,8 +305,12 @@ def plot_all(summaries: list[RunSummary], out_root: Path) -> list[Path]:
         axs[2].set_xlabel("target QPS")
         axs[2].grid(True, alpha=0.3)
 
-        fig.suptitle(f"{Path(dataset).name} | {model}")
-        out = task3_dir / f"curves_{Path(dataset).name}_{_sanitize_filename(model)}.png"
+        title = f"{Path(dataset).name} | {model}"
+        if run_tag:
+            title = f"{title}\n{run_tag}"
+        fig.suptitle(title)
+        tag_suffix = f"_{_sanitize_filename(run_tag)}" if run_tag else ""
+        out = task3_dir / f"curves_{Path(dataset).name}_{_sanitize_filename(model)}{tag_suffix}.png"
         fig.tight_layout()
         fig.savefig(out, dpi=160)
         plt.close(fig)
@@ -327,8 +335,11 @@ def plot_all(summaries: list[RunSummary], out_root: Path) -> list[Path]:
         axs2[1].grid(True, alpha=0.3)
         axs2[1].legend()
 
-        fig2.suptitle(f"Bottleneck share\n{Path(dataset).name} | {model}")
-        out2 = task4_dir / f"bottleneck_{Path(dataset).name}_{_sanitize_filename(model)}.png"
+        title2 = f"Bottleneck share\n{Path(dataset).name} | {model}"
+        if run_tag:
+            title2 = f"{title2}\n{run_tag}"
+        fig2.suptitle(title2)
+        out2 = task4_dir / f"bottleneck_{Path(dataset).name}_{_sanitize_filename(model)}{tag_suffix}.png"
         fig2.tight_layout()
         fig2.savefig(out2, dpi=160)
         plt.close(fig2)

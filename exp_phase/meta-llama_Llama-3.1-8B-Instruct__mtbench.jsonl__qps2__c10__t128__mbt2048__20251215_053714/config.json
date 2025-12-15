@@ -1,0 +1,45 @@
+{
+  "ts": 1765777071.218445,
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "dataset": "datasets/mtbench.jsonl",
+  "qps": 2.0,
+  "concurrency": 10,
+  "duration_s": 60,
+  "max_tokens": 128,
+  "run_tag": "",
+  "warmup": {
+    "qps": 1.0,
+    "concurrency": 1,
+    "duration_s": 20,
+    "max_tokens": 64
+  },
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8000,
+    "cuda_visible_devices": "0",
+    "server_log_path": "/workspace/vllm_project/exp_phase/meta-llama_Llama-3.1-8B-Instruct__mtbench.jsonl__qps2__c10__t128__mbt2048__20251215_053714/server_8000.log",
+    "phase_log_path": "/workspace/vllm_project/exp_phase/meta-llama_Llama-3.1-8B-Instruct__mtbench.jsonl__qps2__c10__t128__mbt2048__20251215_053714/phase.jsonl",
+    "max_num_batched_tokens": 2048,
+    "extra_server_args": ""
+  },
+  "software": {
+    "python": "3.10.0 (default, Mar  3 2022, 09:58:08) [GCC 7.5.0]",
+    "platform": "Linux-5.15.0-75-generic-x86_64-with-glibc2.35",
+    "vllm_version": "0.13.0rc2.dev148+g3778673ea",
+    "vllm_git_rev": "unknown",
+    "torch_version": "2.9.0+cu128",
+    "torch_cuda": "12.8"
+  },
+  "hf": {
+    "hf_token_set": true,
+    "huggingface_hub_token_set": false,
+    "hf_home": "/workspace/vllm_project/.hf_cache",
+    "hf_hub_cache": "/workspace/vllm_project/.hf_cache/hub",
+    "transformers_cache": "/workspace/vllm_project/.hf_cache/transformers"
+  },
+  "resources": {
+    "gpu_log_path": "/workspace/vllm_project/exp_phase/meta-llama_Llama-3.1-8B-Instruct__mtbench.jsonl__qps2__c10__t128__mbt2048__20251215_053714/gpu.csv",
+    "cpu_log_path": "/workspace/vllm_project/exp_phase/meta-llama_Llama-3.1-8B-Instruct__mtbench.jsonl__qps2__c10__t128__mbt2048__20251215_053714/cpu.txt",
+    "sample_interval_s": 1.0
+  }
+}

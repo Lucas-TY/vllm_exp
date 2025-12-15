@@ -1,0 +1,4 @@
+[INFO] Starting vLLM on GPU=0
+[INFO] Model=meta-llama/Llama-3.1-8B-Instruct Port=8000
+[INFO] max_num_batched_tokens=2048
+[INFO] log_file=/workspace/vllm_project/exp_phase/meta-llama_Llama-3.1-8B-Instruct__gsm8k.jsonl__qps20__c10__t128__mbt2048__20251215_055920/server_8000.log

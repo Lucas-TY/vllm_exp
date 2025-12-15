@@ -17,6 +17,23 @@ MAX_NUM_BATCHED_TOKENS="${MAX_NUM_BATCHED_TOKENS:-2048}"
 EXTRA_SERVER_ARGS="${EXTRA_SERVER_ARGS:-}"
 AUTO_KILL_VLLM_ON_PORT="${AUTO_KILL_VLLM_ON_PORT:-1}"
 
+# Hugging Face caches: keep them under the workspace by default to avoid
+# filling the root filesystem (common cause of "No space left on device").
+HF_CACHE_DIR="${HF_CACHE_DIR:-${PROJECT_DIR}/.hf_cache}"
+export HF_HOME="${HF_HOME:-${HF_CACHE_DIR}}"
+export HF_HUB_CACHE="${HF_HUB_CACHE:-${HF_CACHE_DIR}/hub}"
+export HF_DATASETS_CACHE="${HF_DATASETS_CACHE:-${HF_CACHE_DIR}/datasets}"
+mkdir -p "${HF_HOME}" "${HF_HUB_CACHE}" "${HF_DATASETS_CACHE}"
+
+# Optional: disable torch.compile / Dynamo-related compilation for stability.
+# Useful when certain models/torch versions hit torch._dynamo errors.
+ENFORCE_EAGER="${ENFORCE_EAGER:-0}"
+if [[ "${ENFORCE_EAGER}" == "1" ]]; then
+  if [[ "${EXTRA_SERVER_ARGS}" != *"--enforce-eager"* ]]; then
+    EXTRA_SERVER_ARGS="--enforce-eager ${EXTRA_SERVER_ARGS}"
+  fi
+fi
+
 DATASET="${DATASET:-datasets/mtbench.jsonl}"
 if [[ ! -f "${PROJECT_DIR}/${DATASET}" ]]; then
   echo "[ERROR] Dataset file not found: ${PROJECT_DIR}/${DATASET}"
@@ -37,7 +54,15 @@ if [[ -z "${OUT_DIR:-}" ]]; then
   _ts="$(date +%Y%m%d_%H%M%S)"
   _model_slug="$(echo "${MODEL}" | tr '/:' '__' | tr -cd 'A-Za-z0-9._-')"
   _dataset_slug="$(basename "${DATASET}" | tr '/:' '__' | tr -cd 'A-Za-z0-9._-')"
-  OUT_DIR="${PROJECT_DIR}/exp_phase/${_model_slug}__${_dataset_slug}__qps${QPS}__c${CONCURRENCY}__t${MAX_TOKENS}__mbt${MAX_NUM_BATCHED_TOKENS}__${_ts}"
+  _run_tag_slug=""
+  if [[ -n "${RUN_TAG:-}" ]]; then
+    _run_tag_slug="$(echo "${RUN_TAG}" | tr '/:' '__' | tr -cd 'A-Za-z0-9._-')"
+  fi
+  if [[ -n "${_run_tag_slug}" ]]; then
+    OUT_DIR="${PROJECT_DIR}/exp_phase/${_model_slug}__${_dataset_slug}__qps${QPS}__c${CONCURRENCY}__t${MAX_TOKENS}__mbt${MAX_NUM_BATCHED_TOKENS}__${_run_tag_slug}__${_ts}"
+  else
+    OUT_DIR="${PROJECT_DIR}/exp_phase/${_model_slug}__${_dataset_slug}__qps${QPS}__c${CONCURRENCY}__t${MAX_TOKENS}__mbt${MAX_NUM_BATCHED_TOKENS}__${_ts}"
+  fi
 fi
 mkdir -p "${OUT_DIR}"
 
@@ -77,6 +102,7 @@ export QPS_ARG="$QPS"
 export CONCURRENCY_ARG="$CONCURRENCY"
 export DURATION_ARG="$DURATION"
 export MAX_TOKENS_ARG="$MAX_TOKENS"
+export RUN_TAG_ARG="${RUN_TAG:-}"
 export WARMUP_QPS_ARG="$WARMUP_QPS"
 export WARMUP_CONCURRENCY_ARG="$WARMUP_CONCURRENCY"
 export WARMUP_DURATION_ARG="$WARMUP_DURATION"
@@ -139,6 +165,7 @@ else
   nohup bash start_vllm_server.sh "$MODEL" "$PORT" >"${OUT_DIR}/nohup.out" 2>&1 &
 fi
 echo $! >"${OUT_DIR}/server.pid"
+SERVER_PID="$(cat "${OUT_DIR}/server.pid")"
 
 echo "[INFO] Writing config.json..."
 python - <<EOF
@@ -177,6 +204,7 @@ cfg = {
     "concurrency": int(os.environ.get("CONCURRENCY_ARG")),
     "duration_s": int(os.environ.get("DURATION_ARG")),
     "max_tokens": int(os.environ.get("MAX_TOKENS_ARG")),
+    "run_tag": os.environ.get("RUN_TAG_ARG") or "",
     "warmup": {
         "qps": float(os.environ.get("WARMUP_QPS_ARG")),
         "concurrency": int(os.environ.get("WARMUP_CONCURRENCY_ARG")),
@@ -221,7 +249,16 @@ EOF
 
 echo "[INFO] Waiting for /health..."
 _healthy="0"
-for _ in {1..60}; do
+for _ in {1..200}; do
+  if ! kill -0 "${SERVER_PID}" >/dev/null 2>&1; then
+    echo "[ERROR] vLLM server process exited before becoming healthy (pid=${SERVER_PID})."
+    echo "[HINT] Check logs:"
+    echo "  ${SERVER_LOG_PATH}"
+    echo "  ${OUT_DIR}/nohup.out"
+    echo "[HINT] Last 80 lines of server log:"
+    tail -n 80 "${SERVER_LOG_PATH}" || true
+    exit 1
+  fi
   if curl -fsS "http://127.0.0.1:${PORT}/health" >/dev/null 2>&1; then
     _healthy="1"
     break
@@ -250,7 +287,6 @@ else
   echo "[WARN] nvidia-smi not found; skip GPU monitoring."
 fi
 
-SERVER_PID="$(cat "${OUT_DIR}/server.pid")"
 if command -v pidstat >/dev/null 2>&1; then
   pidstat -p "${SERVER_PID}" -ru -h "${RESOURCE_SAMPLE_INTERVAL_S}" >"${CPU_LOG_PATH}" 2>"${CPU_ERR_PATH}" &
   CPU_MONITOR_PID="$!"

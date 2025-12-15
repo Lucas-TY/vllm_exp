@@ -1,11 +1,13 @@
-# vLLM v1 插桩建议：不要插 vllm/engine/llm_engine.py（该文件在 v1 里只是转发壳）。
+# vLLM v1 instrumentation note: avoid patching vllm/engine/llm_engine.py (in v1 it
+# is mostly a forwarding wrapper).
 #
-# 推荐插桩点（按 request 完成时自动记录分阶段耗时 + token 数）：
-#   vllm/v1/metrics/stats.py 里的 IterationStats.update_from_finished_request()
+# Recommended hook (record per-request phase timings + token counts on request
+# completion):
+#   vllm/v1/metrics/stats.py -> IterationStats.update_from_finished_request()
 #
-# 本项目已实现：通过环境变量 VLLM_PHASE_LOG_PATH 写出 JSONL：
+# Implemented in this project: write JSONL records via VLLM_PHASE_LOG_PATH:
 #   export VLLM_PHASE_LOG_PATH=./exp_phase/phase.jsonl
 #
-# 每条记录包含（示例字段）：
+# Each record includes (example fields):
 #   profiling_time_s / decode_time_s / e2e_latency_s / num_prompt_tokens /
 #   num_generation_tokens / num_generation_tokens_decode / prompt_tps / decode_tps
