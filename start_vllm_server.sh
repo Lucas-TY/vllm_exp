@@ -13,6 +13,8 @@ MAX_NUM_BATCHED_TOKENS="${MAX_NUM_BATCHED_TOKENS:-2048}"
 LOG_FILE="${LOG_FILE:-${LOG_DIR}/server_${PORT}.log}"
 PYTHON_BIN="${PYTHON_BIN:-python}"
 SKIP_CUDA_CHECK="${SKIP_CUDA_CHECK:-0}"
+TENSOR_PARALLEL_SIZE="${TENSOR_PARALLEL_SIZE:-1}"
+PIPELINE_PARALLEL_SIZE="${PIPELINE_PARALLEL_SIZE:-1}"
 
 # Extra args can be provided as a space-separated string, e.g.
 #   export EXTRA_SERVER_ARGS="--gpu-memory-utilization 0.85"
@@ -22,6 +24,7 @@ read -r -a EXTRA_SERVER_ARGS_ARR <<<"${EXTRA_SERVER_ARGS_STR}"
 echo "[INFO] Starting vLLM on GPU=$CUDA_VISIBLE_DEVICES"
 echo "[INFO] Model=$MODEL Port=$PORT"
 echo "[INFO] max_num_batched_tokens=$MAX_NUM_BATCHED_TOKENS"
+echo "[INFO] tensor_parallel_size=$TENSOR_PARALLEL_SIZE pipeline_parallel_size=$PIPELINE_PARALLEL_SIZE"
 echo "[INFO] log_file=$LOG_FILE"
 echo "[INFO] python_bin=$PYTHON_BIN"
 
@@ -81,10 +84,19 @@ PY
   fi
 fi
 
-"${PYTHON_BIN}" -m vllm.entrypoints.api_server \
+SERVER_ARGS=()
+if [[ "${TENSOR_PARALLEL_SIZE}" != "1" ]]; then
+  SERVER_ARGS+=(--tensor-parallel-size "${TENSOR_PARALLEL_SIZE}")
+fi
+if [[ "${PIPELINE_PARALLEL_SIZE}" != "1" ]]; then
+  SERVER_ARGS+=(--pipeline-parallel-size "${PIPELINE_PARALLEL_SIZE}")
+fi
+
+exec "${PYTHON_BIN}" -m vllm.entrypoints.api_server \
   --model "$MODEL" \
   --host 0.0.0.0 \
   --port "$PORT" \
   --max-num-batched-tokens "$MAX_NUM_BATCHED_TOKENS" \
+  "${SERVER_ARGS[@]}" \
   "${EXTRA_SERVER_ARGS_ARR[@]}" \
   > "$LOG_FILE" 2>&1

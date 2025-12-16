@@ -16,6 +16,8 @@ CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"
 MAX_NUM_BATCHED_TOKENS="${MAX_NUM_BATCHED_TOKENS:-2048}"
 EXTRA_SERVER_ARGS="${EXTRA_SERVER_ARGS:-}"
 AUTO_KILL_VLLM_ON_PORT="${AUTO_KILL_VLLM_ON_PORT:-1}"
+TENSOR_PARALLEL_SIZE="${TENSOR_PARALLEL_SIZE:-1}"
+PIPELINE_PARALLEL_SIZE="${PIPELINE_PARALLEL_SIZE:-1}"
 
 # Hugging Face caches: keep them under the workspace by default to avoid
 # filling the root filesystem (common cause of "No space left on device").
@@ -59,15 +61,17 @@ if [[ -z "${OUT_DIR:-}" ]]; then
     _run_tag_slug="$(echo "${RUN_TAG}" | tr '/:' '__' | tr -cd 'A-Za-z0-9._-')"
   fi
   if [[ -n "${_run_tag_slug}" ]]; then
-    OUT_DIR="${PROJECT_DIR}/exp_phase/${_model_slug}__${_dataset_slug}__qps${QPS}__c${CONCURRENCY}__t${MAX_TOKENS}__mbt${MAX_NUM_BATCHED_TOKENS}__${_run_tag_slug}__${_ts}"
+    OUT_DIR="${PROJECT_DIR}/exp_phase/${_model_slug}__${_dataset_slug}__qps${QPS}__c${CONCURRENCY}__t${MAX_TOKENS}__mbt${MAX_NUM_BATCHED_TOKENS}__tp${TENSOR_PARALLEL_SIZE}__pp${PIPELINE_PARALLEL_SIZE}__${_run_tag_slug}__${_ts}"
   else
-    OUT_DIR="${PROJECT_DIR}/exp_phase/${_model_slug}__${_dataset_slug}__qps${QPS}__c${CONCURRENCY}__t${MAX_TOKENS}__mbt${MAX_NUM_BATCHED_TOKENS}__${_ts}"
+    OUT_DIR="${PROJECT_DIR}/exp_phase/${_model_slug}__${_dataset_slug}__qps${QPS}__c${CONCURRENCY}__t${MAX_TOKENS}__mbt${MAX_NUM_BATCHED_TOKENS}__tp${TENSOR_PARALLEL_SIZE}__pp${PIPELINE_PARALLEL_SIZE}__${_ts}"
   fi
 fi
 mkdir -p "${OUT_DIR}"
 
 export CUDA_VISIBLE_DEVICES
 export VLLM_PHASE_LOG_PATH="${VLLM_PHASE_LOG_PATH:-${OUT_DIR}/phase.jsonl}"
+export TENSOR_PARALLEL_SIZE
+export PIPELINE_PARALLEL_SIZE
 
 SERVER_LOG_PATH="${OUT_DIR}/server_${PORT}.log"
 LOG_FILE="${SERVER_LOG_PATH}"
@@ -89,8 +93,6 @@ cleanup() {
   fi
   if [[ -f "${OUT_DIR}/server.pid" ]]; then
     _pid="$(cat "${OUT_DIR}/server.pid")"
-    # If started with setsid, kill the whole process group.
-    kill -- "-${_pid}" >/dev/null 2>&1 || true
     kill "${_pid}" >/dev/null 2>&1 || true
   fi
 }
@@ -112,6 +114,8 @@ export SERVER_LOG_PATH="$SERVER_LOG_PATH"
 export CONFIG_PATH="${OUT_DIR}/config.json"
 export MAX_NUM_BATCHED_TOKENS_ARG="$MAX_NUM_BATCHED_TOKENS"
 export EXTRA_SERVER_ARGS_ARG="$EXTRA_SERVER_ARGS"
+export TENSOR_PARALLEL_SIZE_ARG="$TENSOR_PARALLEL_SIZE"
+export PIPELINE_PARALLEL_SIZE_ARG="$PIPELINE_PARALLEL_SIZE"
 export GPU_LOG_PATH="$GPU_LOG_PATH"
 export CPU_LOG_PATH="$CPU_LOG_PATH"
 export RESOURCE_SAMPLE_INTERVAL_S="$RESOURCE_SAMPLE_INTERVAL_S"
@@ -153,17 +157,12 @@ if command -v lsof >/dev/null 2>&1; then
   fi
 fi
 
-if command -v setsid >/dev/null 2>&1; then
-  MAX_NUM_BATCHED_TOKENS="${MAX_NUM_BATCHED_TOKENS}" \
-  EXTRA_SERVER_ARGS="${EXTRA_SERVER_ARGS}" \
-  LOG_FILE="${LOG_FILE}" \
-  setsid bash start_vllm_server.sh "$MODEL" "$PORT" >"${OUT_DIR}/nohup.out" 2>&1 &
-else
-  MAX_NUM_BATCHED_TOKENS="${MAX_NUM_BATCHED_TOKENS}" \
-  EXTRA_SERVER_ARGS="${EXTRA_SERVER_ARGS}" \
-  LOG_FILE="${LOG_FILE}" \
-  nohup bash start_vllm_server.sh "$MODEL" "$PORT" >"${OUT_DIR}/nohup.out" 2>&1 &
-fi
+MAX_NUM_BATCHED_TOKENS="${MAX_NUM_BATCHED_TOKENS}" \
+EXTRA_SERVER_ARGS="${EXTRA_SERVER_ARGS}" \
+LOG_FILE="${LOG_FILE}" \
+TENSOR_PARALLEL_SIZE="${TENSOR_PARALLEL_SIZE}" \
+PIPELINE_PARALLEL_SIZE="${PIPELINE_PARALLEL_SIZE}" \
+bash start_vllm_server.sh "$MODEL" "$PORT" >"${OUT_DIR}/nohup.out" 2>&1 &
 echo $! >"${OUT_DIR}/server.pid"
 SERVER_PID="$(cat "${OUT_DIR}/server.pid")"
 
@@ -184,6 +183,12 @@ def _git_rev(path: str) -> str:
 
 def _safe_env_flag(name: str) -> bool:
     return bool(os.getenv(name))
+
+def _gpu_ids_from_visible_devices(cvd: str | None) -> list[str]:
+    if not cvd:
+        return []
+    parts = [p.strip() for p in cvd.split(",") if p.strip()]
+    return parts
 
 try:
     import torch
@@ -215,6 +220,10 @@ cfg = {
         "host": "0.0.0.0",
         "port": int(os.environ.get("PORT_ARG")),
         "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES"),
+        "gpu_ids": _gpu_ids_from_visible_devices(os.environ.get("CUDA_VISIBLE_DEVICES")),
+        "gpu_count": len(_gpu_ids_from_visible_devices(os.environ.get("CUDA_VISIBLE_DEVICES"))),
+        "tensor_parallel_size": int(os.environ.get("TENSOR_PARALLEL_SIZE_ARG") or 1),
+        "pipeline_parallel_size": int(os.environ.get("PIPELINE_PARALLEL_SIZE_ARG") or 1),
         "server_log_path": os.environ.get("SERVER_LOG_PATH"),
         "phase_log_path": os.environ.get("VLLM_PHASE_LOG_PATH"),
         "max_num_batched_tokens": int(os.environ.get("MAX_NUM_BATCHED_TOKENS_ARG")),
@@ -325,7 +334,6 @@ python benchmark_client.py \
 
 echo "[INFO] Stopping server..."
 _pid="$(cat "${OUT_DIR}/server.pid")"
-kill -- "-${_pid}" >/dev/null 2>&1 || true
 kill "${_pid}" >/dev/null 2>&1 || true
 wait "${_pid}" >/dev/null 2>&1 || true
 

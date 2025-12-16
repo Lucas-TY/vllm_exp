@@ -11,3 +11,7 @@
 # Each record includes (example fields):
 #   profiling_time_s / decode_time_s / e2e_latency_s / num_prompt_tokens /
 #   num_generation_tokens / num_generation_tokens_decode / prompt_tps / decode_tps
+#
+# NOTE: The exact code patch depends on your vLLM commit; keep this file as a
+# short pointer for the report, and attach the actual diff you used in your
+# submission if required by the instructor.

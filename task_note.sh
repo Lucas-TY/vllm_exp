@@ -86,6 +86,9 @@ if [[ "${RUN_PARALLELISM_AB}" == "1" ]]; then
     extra_args="${BASE_EXTRA_SERVER_ARGS}"
     if [[ "${ENABLE_CHUNKED_PREFILL}" == "True" ]]; then
       extra_args="--enable-chunked-prefill ${extra_args}"
+    else
+      # vLLM may enable chunked prefill by default; force-disable for a clean A/B.
+      extra_args="--no-enable-chunked-prefill ${extra_args}"
     fi
     echo "=============================="
     echo "[RUN] chunked prefill A/B: enable_chunked_prefill=${ENABLE_CHUNKED_PREFILL} model=${REP_MODEL} dataset=${REP_DATASET} qps=${REP_QPS}"
